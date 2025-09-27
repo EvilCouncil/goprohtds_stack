@@ -1,0 +1,20 @@
+services:
+  goprohtds:
+    image: ghcr.io/evilcouncil/goprohtds:v0.0.3
+    container_name: goprohtds
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - ETCD_SERVERS=${ETCD_SERVERS}
+      - PORT=${PORT}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "5"
+    networks:
+      - goprohtds
+
+networks:
+  goprohtds:
+    driver: bridge
